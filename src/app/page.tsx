@@ -1,65 +1,92 @@
 import Image from "next/image";
+import BigCards from "@/components/big-cards";
+import Footer from "@/components/footer";
+import Header from "@/components/header";
+import ReserveSpot from "@/components/reserve-spot";
+import TextCard from "@/components/text-card";
+import Title from "@/components/title";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      <Header />
+      <main id="main-content">
+        <Title title="Train Hard. " titleTwo="live Better" />
+
+        <section className="section-stack border-t border-black bg-lavender md:flex-row">
+          <div className="relative aspect-[16/10] w-full md:aspect-auto md:min-h-[480px] md:w-[70%]">
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/images/hero.png"
+              alt="Athletes training with box jumps in the gym"
+              fill
+              className="object-cover"
+              priority
+              sizes="(max-width: 768px) 100vw, 70vw"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+          <BigCards
+            isFirst
+            title="FOR THE COMMITTED"
+            subtitle="Train like an athlete with top-tier equipment and expert programming. Whether you're building muscle or breaking PRs, we help you push past limits."
+          />
+        </section>
+
+        <section className="section-stack flex-col-reverse bg-lavender md:flex-row md:border md:border-black">
+          <BigCards
+            title="DYNAMIC OPEN GYM"
+            subtitle="Our facility is the optimal environment for strength training and performance, fully equipped with top-of-the-line tools, ample training areas, and a focus on functional movement."
+          />
+          <BigCards
+            title="GUIDED BY EXPERTS"
+            subtitle="Our facility is the optimal environment for strength training and performance, fully equipped with top-of-the-line tools, ample training areas, and a focus on functional movement."
+          />
+          <div className="relative aspect-[427/479] w-full md:aspect-auto md:min-h-[400px] md:w-[30%]">
+            <Image
+              src="/images/woman.png"
+              alt="Athlete with battle rope in the gym"
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 30vw"
+            />
+          </div>
+        </section>
+
+        <Title title="JOIN THE " titleTwo="COMMUNITY" />
+
+        <section className="section-stack bg-lavender md:flex-row">
+          <div className="flex w-full flex-col justify-center md:flex-1">
+            <TextCard isFirst title="DISCOVER YOUR POTENTIAL" />
+            <TextCard
+              title="EXPERT COACHING"
+              subtitle="Trainers who are passionate about your progress."
+            />
+            <TextCard
+              title="RESULTS DRIVEN PROGRAMS"
+              subtitle="Workouts that deliver tangible, measurable results."
+            />
+            <TextCard
+              title="A SUPPORTIVE TRIBE"
+              subtitle="A community that pushes you to be your best."
+            />
+            <TextCard isLast />
+          </div>
+          <div className="relative aspect-[854/600] w-full md:aspect-auto md:min-h-[600px] md:w-[65%]">
+            <Image
+              src="/images/training.png"
+              alt="Group strength training session"
+              fill
+              className="object-cover grayscale"
+              sizes="(max-width: 768px) 100vw, 65vw"
+            />
+          </div>
+        </section>
+
+        <ReserveSpot
+          title="WHAT WE BELIEVE IN"
+          subtitle="JOIN THE PRIMAL TRIBE TODAY!"
+        />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
