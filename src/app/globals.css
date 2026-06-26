@@ -33,6 +33,14 @@
     html {
       scroll-behavior: auto;
     }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   body {
@@ -57,15 +65,77 @@
     @apply flex w-full flex-col;
   }
 
+  .reveal {
+    @apply translate-y-6 opacity-0 transition-all duration-700 ease-out;
+  }
+
+  .reveal-visible {
+    @apply translate-y-0 opacity-100;
+  }
+
+  .nav-link {
+    @apply relative text-black/80 transition-colors duration-200 hover:text-black;
+  }
+
+  .nav-link::after {
+    @apply absolute -bottom-1 left-0 h-0.5 w-0 bg-purple transition-all duration-300 content-[''];
+  }
+
+  .nav-link:hover::after,
+  .nav-link-active::after {
+    @apply w-full;
+  }
+
+  .nav-link-active {
+    @apply font-medium text-black;
+  }
+
+  .image-zoom img,
+  .image-zoom span > img {
+    @apply transition-transform duration-700 ease-out;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .image-zoom:hover img,
+    .image-zoom:hover span > img {
+      @apply scale-105;
+    }
+  }
+
+  .feature-card {
+    @apply relative;
+  }
+
+  .feature-card::before {
+    @apply absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-purple transition-transform duration-300 content-[''];
+  }
+
+  .feature-card:hover::before {
+    @apply scale-y-100;
+  }
+
+  .gradient-cta {
+    background: linear-gradient(
+      135deg,
+      var(--lavender) 0%,
+      #c8ceff 45%,
+      var(--purple-cta) 100%
+    );
+  }
+
   .cta-button {
-    @apply inline-flex min-h-11 min-w-[44px] cursor-pointer items-center justify-center rounded-md px-4 font-mono text-base font-medium text-black transition duration-200 ease-out hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple;
+    @apply inline-flex min-h-11 min-w-[44px] cursor-pointer items-center justify-center rounded-lg px-4 font-mono text-base font-medium text-black transition duration-200 ease-out hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple;
   }
 
   .cta-button-primary {
-    @apply inline-flex min-h-11 min-w-[44px] cursor-pointer items-center justify-center rounded-md bg-purple px-4 font-mono text-base font-medium text-black transition duration-200 ease-out hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple;
+    @apply inline-flex min-h-11 min-w-[44px] cursor-pointer items-center justify-center rounded-lg bg-purple px-4 font-mono text-base font-medium text-black transition duration-200 ease-out hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple;
   }
 
   .cta-button-secondary {
-    @apply inline-flex min-h-11 min-w-[44px] cursor-pointer items-center justify-center rounded-md border-2 border-[#4B4B4B] bg-lavender px-4 font-mono text-base font-medium text-[#4B4B4B] transition duration-200 ease-out hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple;
+    @apply inline-flex min-h-11 min-w-[44px] cursor-pointer items-center justify-center rounded-lg border-2 border-[#4B4B4B] bg-lavender px-4 font-mono text-base font-medium text-[#4B4B4B] transition duration-200 ease-out hover:border-black hover:bg-black hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple;
+  }
+
+  .stat-pill {
+    @apply rounded-full border border-black/10 bg-white/70 px-4 py-2 font-mono text-xs uppercase tracking-wider text-black/70 backdrop-blur-sm sm:text-sm;
   }
 }

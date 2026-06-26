@@ -99,7 +99,7 @@ export default function AboutPage() {
         <ReserveSpot
           title="WHAT WE BELIEVE IN"
           subtitle="JOIN THE PRIMAL TRIBE TODAY!"
-          buttonClassName="bg-purple"
+          buttonClassName="bg-purple shadow-md"
         />
       </main>
       <Footer />
